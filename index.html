@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokoGames Lab | ブラウザゲーム一覧</title>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2552730141701874"
+     crossorigin="anonymous"></script>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+
+    body {
+      font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, #090d16 100%);
+      color: #f8fafc;
+      padding: 16px;
+    }
+
+    @media (min-width: 640px) {
+      body {
+        padding: 28px 20px;
+      }
+    }
+
+    .portal-wrap {
+      width: 100%;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .portal-header {
+      background: linear-gradient(90deg, #020617 0%, #172554 50%, #020617 100%);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 20px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .portal-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 24px;
+      }
+    }
+
+    .brand-badge {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 9999px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fcd34d;
+      font-size: 11px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .portal-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+
+    @media (min-width: 640px) {
+      .portal-title {
+        font-size: 28px;
+      }
+    }
+
+    .portal-sub {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid #334155;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: #60a5fa;
+      color: #ffffff;
+    }
+
+    .filter-btn.is-active {
+      background: rgba(244, 63, 94, 0.18);
+      border-color: #fda4af;
+      color: #ffffff;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .game-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .game-card {
+      background: rgba(15, 23, 42, 0.96);
+      border: 2px solid rgba(59, 130, 246, 0.35);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 18px 32px rgba(0, 0, 0, 0.4);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-2px);
+      border-color: #fbbf24;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .game-genre {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 9999px;
+      background: rgba(56, 189, 248, 0.15);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+    }
+
+    .game-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+
+    .game-name {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .game-desc {
+      margin: 8px 0 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #cbd5e1;
+    }
+
+    .play-link {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f43f5e 0%, #be123c 100%);
+      border: 2px solid #fda4af;
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .play-link:hover {
+      filter: brightness(1.08);
+    }
+
+    .play-link.is-upcoming {
+      background: #1e293b;
+      border-color: #475569;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    .ad-box {
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 16px;
+      padding: 12px;
+      margin-top: 20px;
+      text-align: center;
+      min-height: 96px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ad-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .portal-footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="portal-wrap">
+    <header class="portal-header">
+      <div>
+        <div class="brand-badge">BROWSER MINI GAMES</div>
+        <h1 class="portal-title">PokoGames Lab</h1>
+        <p class="portal-sub">ブラウザですぐ遊べるオリジナルミニゲーム集</p>
+      </div>
+      <div id="gameCountText" style="font-size:12px;font-weight:700;color:#fcd34d;">公開中 2タイトル</div>
+    </header>
+
+    <nav class="filter-bar" aria-label="ジャンル絞り込み">
+      <button type="button" class="filter-btn is-active" data-filter="all">すべて</button>
+      <button type="button" class="filter-btn" data-filter="action">アクション</button>
+      <button type="button" class="filter-btn" data-filter="push">連打・スロット系</button>
+    </nav>
+
+    <main id="gameGrid" class="game-grid"></main>
+
+    <div class="ad-box" aria-label="スポンサーリンク">
+      <div class="ad-label">SPONSORED</div>
+      <ins class="adsbygoogle"
+           style="display:block;width:100%;"
+           data-ad-client="ca-pub-2552730141701874"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      </script>
+    </div>
+
+    <footer class="portal-footer">
+      PokoGames Lab — すべてのゲームはブラウザ上で動作します。
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const GAMES = [
+        {
+          id: "daisyarin-boost",
+          title: "🌀 大車輪ブースト",
+          genre: "action",
+          genreLabel: "物理アクション",
+          status: "公開中",
+          description: "鉄棒で大車輪を回して加速し、狙いのタイミングで手を離して着地マットの中央を狙う全3ラウンド勝負。",
+          url: "https://daisyarin-boost.pokogames-lab.com/",
+          cta: "今すぐ遊ぶ"
+        },
+        {
+          id: "10-push-king",
+          title: "👑 10 PUSH KING",
+          genre: "push",
+          genreLabel: "連打・演出系",
+          status: "公開中",
+          description: "全10ラウンドのワンボタン勝負。追撃やブラックアウト演出を絡めてハイスコアとランキング上位を目指そう。",
+          url: "https://10push-king.pokogames-lab.com/",
+          cta: "今すぐ遊ぶ"
+        }
+      ];
+
+      const gridEl = document.getElementById("gameGrid");
+      const countEl = document.getElementById("gameCountText");
+      const filterBtns = document.querySelectorAll(".filter-btn");
+      let currentFilter = "all";
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&")
+          .replace(/</g, "<")
+          .replace(/>/g, ">")
+          .replace(/"/g, """);
+      }
+
+      function renderGames() {
+        if (!gridEl) return;
+        const filtered = currentFilter === "all"
+          ? GAMES
+          : GAMES.filter((g) => g.genre === currentFilter);
+
+        if (countEl) {
+          const activeCount = GAMES.filter((g) => !g.upcoming).length;
+          countEl.textContent = `公開中 ${activeCount}タイトル`;
+        }
+
+        gridEl.innerHTML = filtered.map((game) => {
+          const safeUrl = escapeHtml(game.url || "#");
+          const linkClass = game.upcoming ? "play-link is-upcoming" : "play-link";
+          const targetAttr = game.upcoming ? "" : ' target="_blank" rel="noopener noreferrer"';
+          return `
+            <article class="game-card">
+              <div>
+                <div class="card-top">
+                  <span class="game-genre">${escapeHtml(game.genreLabel)}</span>
+                  <span class="game-status">${escapeHtml(game.status)}</span>
+                </div>
+                <h2 class="game-name">${escapeHtml(game.title)}</h2>
+                <p class="game-desc">${escapeHtml(game.description)}</p>
+              </div>
+              <a href="${safeUrl}" class="${linkClass}"${targetAttr}>${escapeHtml(game.cta)}</a>
+            </article>
+          `;
+        }).join("");
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentFilter = btn.getAttribute("data-filter") || "all";
+          filterBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+          renderGames();
+        });
+      });
+
+      renderGames();
+    })();
+  </script>
+</body>
+</html>
