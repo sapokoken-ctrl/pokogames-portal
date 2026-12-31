@@ -14,10 +14,8 @@
   <style>
     :root {
       --bg: #070a13;
-      --card-bg: rgba(17, 24, 39, 0.7);
       --accent-cyan: #22d3ee;
       --accent-indigo: #818cf8;
-      --accent-gold: #facc15;
     }
 
     body {
@@ -29,18 +27,19 @@
         radial-gradient(circle at 90% 80%, rgba(129, 140, 248, 0.08), transparent 45%);
     }
 
-    .game-icon-img {
+    .game-icon-box {
       aspect-ratio: 1 / 1;
       border-radius: 24px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
     }
 
     .game-card {
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .game-card:hover .game-icon-img {
+    .game-card:hover .game-icon-box {
       transform: scale(1.04) translateY(-4px);
       box-shadow:
         0 14px 32px rgba(0, 0, 0, 0.6),
@@ -123,13 +122,72 @@
   </div>
 
   <script>
+    const ICONS = {
+      boost: `
+        <svg viewBox="0 0 120 120" class="w-full h-full block" aria-hidden="true">
+          <defs>
+            <linearGradient id="gBoost" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#2563eb"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" fill="url(#gBoost)"/>
+          <circle cx="60" cy="60" r="36" fill="none" stroke="#e0f2fe" stroke-width="6" stroke-dasharray="14 8"/>
+          <circle cx="60" cy="60" r="18" fill="none" stroke="#fde047" stroke-width="5"/>
+          <path d="M60 14 L70 30 L50 30 Z" fill="#fde047"/>
+        </svg>
+      `,
+      push: `
+        <svg viewBox="0 0 120 120" class="w-full h-full block" aria-hidden="true">
+          <defs>
+            <linearGradient id="gPush" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f59e0b"/>
+              <stop offset="100%" stop-color="#be185d"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" fill="url(#gPush)"/>
+          <circle cx="60" cy="62" r="34" fill="#111827" stroke="#fde047" stroke-width="5"/>
+          <text x="60" y="72" text-anchor="middle" fill="#fde047" font-size="30" font-weight="900">10</text>
+        </svg>
+      `,
+      sense: `
+        <svg viewBox="0 0 120 120" class="w-full h-full block" aria-hidden="true">
+          <defs>
+            <linearGradient id="gSense" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#0f766e"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" fill="url(#gSense)"/>
+          <circle cx="60" cy="60" r="35" fill="#090d16" stroke="#22d3ee" stroke-width="4"/>
+          <circle cx="60" cy="60" r="18" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <line x1="60" y1="60" x2="86" y2="34" stroke="#facc15" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="5" fill="#f8fafc"/>
+        </svg>
+      `,
+      iai: `
+        <svg viewBox="0 0 120 120" class="w-full h-full block" aria-hidden="true">
+          <defs>
+            <linearGradient id="gIai" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e1b4b"/>
+              <stop offset="100%" stop-color="#090d16"/>
+            </linearGradient>
+          </defs>
+          <rect width="120" height="120" fill="url(#gIai)"/>
+          <circle cx="82" cy="36" r="18" fill="#fef08a" opacity="0.9"/>
+          <path d="M16 94 L104 24" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+          <path d="M22 100 L108 32" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>
+      `
+    };
+
     const GAMES = [
       {
         id: 'daisyarin-boost',
         title: '大車輪ブースト',
         subtitle: '超高速大車輪アクション',
         tag: 'ACTION',
-        iconSrc: 'report_fc26db_v2.jpg',
+        iconKey: 'boost',
         cat: 'action',
         url: 'https://daisyarin-boost.pokogames-lab.com/'
       },
@@ -138,7 +196,7 @@
         title: '10 PUSH KING',
         subtitle: '10連打スロットチャレンジ',
         tag: 'TAP CASINO',
-        iconSrc: 'output_46b1f8_4.jpg',
+        iconKey: 'push',
         cat: 'sense',
         url: 'https://ten-push-king.pokogames-lab.com/'
       },
@@ -147,7 +205,7 @@
         title: '感覚マスター',
         subtitle: '誤差を極める直感テスト',
         tag: 'INTUITION',
-        iconSrc: '7452dc-5-new_version.jpg',
+        iconKey: 'sense',
         cat: 'sense',
         url: 'https://sence-master.pokogames-lab.com/'
       },
@@ -156,7 +214,7 @@
         title: '居合いバトル',
         subtitle: '刹那を斬る抜刀アクション',
         tag: 'SAMURAI',
-        iconSrc: 'clcPyAak43fjJzBQ.jpg',
+        iconKey: 'iai',
         cat: 'action',
         url: 'https://iai-battle.pokogames-lab.com/'
       }
@@ -197,8 +255,8 @@
           class="game-card flex flex-col justify-between bg-slate-900/80 border border-slate-800/80 p-3.5 rounded-3xl relative overflow-hidden group">
 
           <div class="flex flex-col gap-3">
-            <div class="relative overflow-hidden rounded-2xl">
-              <img src="${g.iconSrc}" alt="${g.title}" class="game-icon-img w-full object-cover" />
+            <div class="relative rounded-2xl">
+              <div class="game-icon-box w-full">${ICONS[g.iconKey] || ''}</div>
               <span class="absolute top-2 left-2 bg-slate-950/80 border border-slate-800 text-[9px] font-black tracking-wider text-cyan-300 px-2 py-0.5 rounded-full">
                 ${g.tag}
               </span>
