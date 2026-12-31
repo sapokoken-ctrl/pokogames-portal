@@ -4,245 +4,122 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>POKO GAMES | ミニゲームポータル</title>
+  <meta property="og:title" content="POKO GAMES | ミニゲームポータル" />
+  <meta property="og:url" content="https://main.pokogames-lab.com/" />
+  <link rel="canonical" href="https://main.pokogames-lab.com/" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #090d16;
-      --panel: #111827;
-      --panel-2: #182235;
-      --line: #273449;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --cyan: #22d3ee;
-      --indigo: #818cf8;
-      --gold: #facc15;
+      --bg: #070a13;
+      --card-bg: rgba(17, 24, 39, 0.7);
+      --accent-cyan: #22d3ee;
+      --accent-indigo: #818cf8;
+      --accent-gold: #facc15;
     }
-
-    * { box-sizing: border-box; }
 
     body {
-      margin: 0;
-      min-height: 100dvh;
-      font-family: "Inter", "Noto Sans JP", system-ui, sans-serif;
-      background:
-        radial-gradient(circle at 12% 15%, rgba(34, 211, 238, 0.12), transparent 38%),
-        radial-gradient(circle at 88% 85%, rgba(129, 140, 248, 0.12), transparent 40%),
-        var(--bg);
-      color: var(--text);
-      padding: 20px 14px 48px;
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+      background-color: var(--bg);
+      color: #f8fafc;
+      background-image:
+        radial-gradient(circle at 10% 20%, rgba(34, 211, 238, 0.08), transparent 45%),
+        radial-gradient(circle at 90% 80%, rgba(129, 140, 248, 0.08), transparent 45%);
     }
 
-    .wrap {
-      max-width: 960px;
-      margin: 0 auto;
+    .game-icon-img {
+      aspect-ratio: 1 / 1;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 18px;
+    .game-card {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
-      font-weight: 900;
-      letter-spacing: 0.04em;
+    .game-card:hover .game-icon-img {
+      transform: scale(1.04) translateY(-4px);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.6),
+        0 0 20px rgba(34, 211, 238, 0.35);
     }
 
-    .brand p {
-      margin: 4px 0 0;
-      color: var(--muted);
-      font-size: 0.85rem;
+    .game-card:hover {
+      background: rgba(24, 34, 54, 0.85);
+      border-color: rgba(34, 211, 238, 0.4);
     }
 
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
+    .nav-chip {
+      transition: all 0.2s ease;
     }
-
-    .chip, .search {
-      border: 1px solid var(--line);
-      background: var(--panel);
-      color: var(--text);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .chip {
-      cursor: pointer;
-      transition: 0.15s ease;
-    }
-
-    .chip.active {
-      background: linear-gradient(90deg, var(--cyan), var(--indigo));
+    .nav-chip.active {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-indigo));
       color: #06101d;
-      border-color: transparent;
-    }
-
-    .search {
-      flex: 1 1 200px;
-      min-width: 180px;
-      font-weight: 500;
-      outline: none;
-    }
-
-    .search:focus {
-      border-color: var(--cyan);
-    }
-
-    .section-title {
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      margin: 20px 0 10px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      background: linear-gradient(180deg, var(--panel-2), var(--panel));
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(34, 211, 238, 0.5);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: rgba(34, 211, 238, 0.12);
-      border: 1px solid rgba(34, 211, 238, 0.25);
-      display: grid;
-      place-items: center;
-      font-size: 1.35rem;
-      flex-shrink: 0;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.15);
-      color: #cbd5e1;
-    }
-
-    .card h2 {
-      margin: 8px 0 0;
-      font-size: 1.15rem;
-      font-weight: 900;
-    }
-
-    .card-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-play {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: linear-gradient(90deg, var(--cyan), var(--indigo));
-      color: #06101d;
-      font-weight: 900;
-      font-size: 0.9rem;
-      white-space: nowrap;
-    }
-
-    .btn-fav {
-      width: 44px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: rgba(15, 23, 42, 0.8);
-      color: var(--text);
-      font-size: 1rem;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-fav.active {
-      border-color: var(--gold);
-      color: var(--gold);
     }
 
     .ad-slot {
-      margin-top: 24px;
-      min-height: 60px;
-      border-radius: 14px;
-      border: 1px dashed var(--line);
-      background: rgba(15, 23, 42, 0.55);
-      display: grid;
-      place-items: center;
-      color: var(--muted);
-      font-size: 0.78rem;
-      overflow: hidden;
-    }
-
-    .empty {
-      color: var(--muted);
-      font-size: 0.9rem;
-      padding: 18px 0;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px dashed #273449;
     }
   </style>
 </head>
-<body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <h1>POKO GAMES</h1>
-        <p>ブラウザでサクッと遊べるミニゲームポータル</p>
+<body class="min-h-dvh flex flex-col items-center p-4 sm:p-6 pb-12">
+
+  <div class="w-full max-w-4xl mx-auto flex flex-col gap-6">
+
+    <!-- ヘッダー -->
+    <header class="flex items-center justify-between gap-4 border-b border-slate-800 pb-4">
+      <div>
+        <h1 class="text-3xl sm:text-4xl font-black tracking-tight bg-gradient-to-r from-cyan-400 via-indigo-400 to-yellow-300 bg-clip-text text-transparent">
+          POKO GAMES
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-400 font-semibold mt-1">
+          直感で遊ぶ！厳選ミニゲームランチャー
+        </p>
       </div>
+      <a href="https://main.pokogames-lab.com/"
+        class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-xs font-bold text-slate-200 hover:border-cyan-400 transition">
+        <span>🏠</span>
+        <span>HOME</span>
+      </a>
     </header>
 
-    <div class="toolbar">
-      <button class="chip active" data-cat="all">すべて</button>
-      <button class="chip" data-cat="action">アクション</button>
-      <button class="chip" data-cat="sense">感覚・スロット</button>
-      <input id="search" class="search" type="search" placeholder="ゲーム名で検索" />
+    <!-- フィルター・検索 -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/60 border border-slate-800/80 p-3 rounded-2xl">
+      <div class="flex gap-2">
+        <button class="nav-chip active px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 hover:text-white" data-cat="all">
+          すべて
+        </button>
+        <button class="nav-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 hover:text-white" data-cat="action">
+          アクション
+        </button>
+        <button class="nav-chip px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-800 text-slate-300 hover:text-white" data-cat="sense">
+          感覚・スロット
+        </button>
+      </div>
+      <div class="relative flex-1 max-w-xs min-w-[180px]">
+        <input id="search" type="search" placeholder="ゲームを検索..."
+          class="w-full px-4 py-1.5 pl-9 bg-slate-950 border border-slate-800 rounded-full text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-cyan-400 transition" />
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs">🔍</span>
+      </div>
     </div>
 
-    <div id="recent-wrap" style="display:none;">
-      <div class="section-title">RECENTLY PLAYED</div>
-      <div id="recent-grid" class="grid"></div>
+    <!-- メインゲームグリッド -->
+    <div>
+      <h2 class="text-xs font-black tracking-widest text-cyan-400 mb-3 uppercase">LAUNCH GAMES / ゲームを起動</h2>
+      <div id="game-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-4"></div>
     </div>
 
-    <div class="section-title">ALL GAMES</div>
-    <div id="game-grid" class="grid"></div>
+    <!-- 広告枠（ポータル下部のみ・忍者AdMAX） -->
+    <div id="ad-portal" class="ad-slot w-full mt-4 rounded-2xl min-h-[64px] flex items-center justify-center text-[11px] text-slate-500 tracking-wider">
+      <!-- admax -->
+      <script src="https://adm.shinobi.jp/s/8dfba9c1ddd2ab172d95c78caaa5257b"></script>
+      <!-- admax -->
+    </div>
 
-    <div id="ad-portal" class="ad-slot">AD SLOT</div>
   </div>
 
   <script>
@@ -250,130 +127,130 @@
       {
         id: 'daisyarin-boost',
         title: '大車輪ブースト',
-        icon: '🤸',
+        subtitle: '超高速大車輪アクション',
+        tag: 'ACTION',
+        iconSrc: 'report_fc26db_v2.jpg',
         cat: 'action',
-        catLabel: 'アクション',
         url: 'https://daisyarin-boost.pokogames-lab.com/'
       },
       {
         id: '10-push-king',
         title: '10 PUSH KING',
-        icon: '🎰',
+        subtitle: '10連打スロットチャレンジ',
+        tag: 'TAP CASINO',
+        iconSrc: 'output_46b1f8_4.jpg',
         cat: 'sense',
-        catLabel: '感覚・スロット',
         url: 'https://ten-push-king.pokogames-lab.com/'
       },
       {
         id: 'sense-master',
         title: '感覚マスター',
-        icon: '🎯',
+        subtitle: '誤差を極める直感テスト',
+        tag: 'INTUITION',
+        iconSrc: '7452dc-5-new_version.jpg',
         cat: 'sense',
-        catLabel: '感覚・スロット',
         url: 'https://sence-master.pokogames-lab.com/'
       },
       {
         id: 'iai-battle',
         title: '居合いバトル',
-        icon: '⚔️',
+        subtitle: '刹那を斬る抜刀アクション',
+        tag: 'SAMURAI',
+        iconSrc: 'clcPyAak43fjJzBQ.jpg',
         cat: 'action',
-        catLabel: 'アクション',
         url: 'https://iai-battle.pokogames-lab.com/'
       }
     ];
 
-    const FAV_KEY = 'pokogames_favs_v1';
-    const RECENT_KEY = 'pokogames_recent_v1';
+    const FAV_KEY = 'pokogames_favs_v2';
 
     let currentCat = 'all';
-    let query = '';
+    let searchQuery = '';
 
-    const readIds = (key) => {
+    const getStoredList = (key) => {
       try {
-        const v = JSON.parse(localStorage.getItem(key) || '[]');
-        return Array.isArray(v) ? v : [];
+        const data = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(data) ? data : [];
       } catch {
         return [];
       }
     };
 
-    const writeIds = (key, ids) => {
+    const setStoredList = (key, list) => {
       try {
-        localStorage.setItem(key, JSON.stringify(ids.slice(0, 8)));
+        localStorage.setItem(key, JSON.stringify(list.slice(0, 8)));
       } catch {}
     };
 
     function toggleFav(id) {
-      const favs = new Set(readIds(FAV_KEY));
+      const favs = new Set(getStoredList(FAV_KEY));
       if (favs.has(id)) favs.delete(id);
       else favs.add(id);
-      writeIds(FAV_KEY, [...favs]);
+      setStoredList(FAV_KEY, [...favs]);
       render();
     }
 
-    function markRecent(id) {
-      const next = [id, ...readIds(RECENT_KEY).filter((x) => x !== id)];
-      writeIds(RECENT_KEY, next);
-    }
-
-    function cardHtml(g, favs) {
-      const isFav = favs.has(g.id);
-      const external = /^https?:\/\//.test(g.url);
+    function createCardHtml(g, favSet) {
+      const isFav = favSet.has(g.id);
       return `
-        <article class="card">
-          <div>
-            <div class="card-top">
-              <div class="icon">${g.icon}</div>
-              <span class="badge">${g.catLabel}</span>
+        <a href="${g.url}" target="_blank" rel="noopener"
+          class="game-card flex flex-col justify-between bg-slate-900/80 border border-slate-800/80 p-3.5 rounded-3xl relative overflow-hidden group">
+
+          <div class="flex flex-col gap-3">
+            <div class="relative overflow-hidden rounded-2xl">
+              <img src="${g.iconSrc}" alt="${g.title}" class="game-icon-img w-full object-cover" />
+              <span class="absolute top-2 left-2 bg-slate-950/80 border border-slate-800 text-[9px] font-black tracking-wider text-cyan-300 px-2 py-0.5 rounded-full">
+                ${g.tag}
+              </span>
             </div>
-            <h2>${g.title}</h2>
+
+            <div class="text-center sm:text-left">
+              <h3 class="text-sm sm:text-base font-black text-white group-hover:text-cyan-300 transition-colors truncate">
+                ${g.title}
+              </h3>
+              <p class="text-[10px] text-slate-400 mt-0.5 truncate">
+                ${g.subtitle}
+              </p>
+            </div>
           </div>
-          <div class="card-actions">
-            <a class="btn-play" href="${g.url}" ${external ? 'target="_blank" rel="noopener"' : ''} data-play="${g.id}">遊ぶ</a>
-            <button class="btn-fav ${isFav ? 'active' : ''}" type="button" data-fav="${g.id}" aria-label="お気に入り">★</button>
+
+          <div class="flex gap-1.5 mt-3 shrink-0">
+            <span class="flex-1 py-2 text-center rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-500 text-slate-950 font-black text-[11px] tracking-wide group-hover:brightness-110 transition-all">
+              PLAY
+            </span>
+            <button class="fav-btn p-2 rounded-xl border border-slate-800 bg-slate-950/60 text-xs transition-colors hover:border-yellow-400 ${isFav ? 'text-yellow-400 border-yellow-500/40' : 'text-slate-400'}"
+              type="button" data-fav="${g.id}" onclick="event.preventDefault(); event.stopPropagation(); toggleFav('${g.id}')">
+              ★
+            </button>
           </div>
-        </article>
+        </a>
       `;
     }
 
     function render() {
-      const favs = new Set(readIds(FAV_KEY));
-      const recentIds = readIds(RECENT_KEY);
-      const recentGames = recentIds.map((id) => GAMES.find((g) => g.id === id)).filter(Boolean);
-
-      const recentWrap = document.getElementById('recent-wrap');
-      const recentGrid = document.getElementById('recent-grid');
-      if (recentGames.length) {
-        recentWrap.style.display = '';
-        recentGrid.innerHTML = recentGames.slice(0, 3).map((g) => cardHtml(g, favs)).join('');
-      } else {
-        recentWrap.style.display = 'none';
-      }
+      const favSet = new Set(getStoredList(FAV_KEY));
 
       const filtered = GAMES.filter((g) => {
         const catOk = currentCat === 'all' || g.cat === currentCat;
-        const qOk = !query || g.title.toLowerCase().includes(query.toLowerCase());
-        return catOk && qOk;
+        const searchOk = !searchQuery || g.title.toLowerCase().includes(searchQuery.toLowerCase());
+        return catOk && searchOk;
       });
 
-      const grid = document.getElementById('game-grid');
-      grid.innerHTML = filtered.length
-        ? filtered.map((g) => cardHtml(g, favs)).join('')
-        : '<div class="empty">該当するゲームがありません</div>';
-
-      grid.querySelectorAll('[data-fav]').forEach((btn) => {
-        btn.addEventListener('click', () => toggleFav(btn.dataset.fav));
-      });
-      recentGrid.querySelectorAll('[data-fav]').forEach((btn) => {
-        btn.addEventListener('click', () => toggleFav(btn.dataset.fav));
-      });
-      document.querySelectorAll('[data-play]').forEach((a) => {
-        a.addEventListener('click', () => markRecent(a.dataset.play));
-      });
+      const $gameGrid = document.getElementById('game-grid');
+      if (filtered.length) {
+        $gameGrid.innerHTML = filtered.map((g) => createCardHtml(g, favSet)).join('');
+      } else {
+        $gameGrid.innerHTML = `
+          <div class="col-span-full py-8 text-center text-slate-500 text-xs font-semibold">
+            該当するゲームがありません
+          </div>
+        `;
+      }
     }
 
-    document.querySelectorAll('.chip').forEach((chip) => {
+    document.querySelectorAll('.nav-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
-        document.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+        document.querySelectorAll('.nav-chip').forEach((c) => c.classList.remove('active'));
         chip.classList.add('active');
         currentCat = chip.dataset.cat;
         render();
@@ -381,20 +258,17 @@
     });
 
     document.getElementById('search').addEventListener('input', (e) => {
-      query = e.target.value.trim();
+      searchQuery = e.target.value.trim();
       render();
     });
 
-    // 忍者AdMAX（失敗しても画面全体を止めない）
-    window.addEventListener('DOMContentLoaded', () => {
-      const slot = document.getElementById('ad-portal');
-      if (!slot) return;
-      const s = document.createElement('script');
-      s.src = 'https://adm.shinobi.jp/s/400e296c90da87db90cc299f80e3dbc3';
-      s.async = true;
-      s.onerror = () => { slot.textContent = 'AD UNAVAILABLE'; };
-      slot.appendChild(s);
-    });
+    const adScript = document.querySelector('#ad-portal script');
+    if (adScript) {
+      adScript.addEventListener('error', () => {
+        const slot = document.getElementById('ad-portal');
+        if (slot) slot.textContent = 'AD UNAVAILABLE';
+      });
+    }
 
     render();
   </script>
